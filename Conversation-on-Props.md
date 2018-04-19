@@ -72,3 +72,28 @@ the temporary .props file:
 
 The remaining `bar` value will possibly be used in the actual JVM
 invocation.
+
+# RunList JSON File
+
+The RunList is much simpler. Going with Benjamin Spriggs' request for more metadata,
+I'm happy to provide something like the following schema:
+
+    {
+      "Runs" : [
+        {
+          "Tag" : "SPAM Run 1",
+          "RunType" : "SPAM",
+          "foo" : "oatmeal",
+          "bar" : 5
+        }
+      ],
+
+      "Meta" : {
+        "creation_date": "2012 23 1 1",
+	"name": "crepes",
+        "company": "Cream of Wheat, Inc"
+      }
+    }
+
+Note that `Runs` is an ordered list, as each run will be run sequentially in an
+order that matters to the user.
