@@ -90,7 +90,7 @@ I'm happy to provide something like the following schema:
 
       "Meta" : {
         "creation_date": "2012 23 1 1",
-	"name": "crepes",
+        "name": "crepes",
         "company": "Cream of Wheat, Inc"
       }
     }
