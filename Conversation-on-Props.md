@@ -97,3 +97,24 @@ I'm happy to provide something like the following schema:
 
 Note that `Runs` is an ordered list, as each run will be run sequentially in an
 order that matters to the user.
+
+# Putting it Together In Main
+
+As stated above and in the meeting, `main` needs to pull from both the `RunList`
+and the `RunTypes` JSON files.
+
+* It will take the tag name from the `RunList` to create a directory with the
+results.
+
+* It will obtain the RunType of the current Run from the `RunList`.
+
+* It will write the props file with the props attributes defined in `RunTypes`
+and the values defined in the `RunList`.
+
+* It will use a **hardcoded** function to create the JVM invocation, pulling
+values from the `RunList`. Note that right now, we're just constructing
+`run.sh` calls. Depending on how few arguments remain, this might not have
+to be hardcoded! It might be possible to create a generic invocation with
+any additional JVM Options, if necessary.
+
+* It then invokes the JVM with this command and saves the data.
