@@ -7,7 +7,7 @@ Based on the conversation today at the library, we've decided to go in the direc
 The information needed to perform a single invocation of SpecJBB. This currently looks like the following:
 
     {
-        "template_type" : "HBIR_BUT_BETTER",
+        "template_type" : "HBIR",
         "args" : {
             "arg1" : 5,
             "arg2" : "foobar",
@@ -17,23 +17,7 @@ The information needed to perform a single invocation of SpecJBB. This currently
 
 TODO: There's a possibility of adding a third key-value pair to each Run, called `props_extra`. This would provide an opportunity to give fine-tuning capability for each Run. This is not necessary, and we're not even sure if we should put it in. But it's a possibility.
 
-## Args
-
-**Run-specific** values that are specified by the user.
-
-## Properties
-
-A property is a single line in the `.props` file that will be passed to SPECjbb.
-
-## Translations
-
-A translation maps an Arg to a Property.
-
-## Annotations
-
-
-
-## TemplateType
+## Template
 
  The information needed to
 
@@ -108,3 +92,119 @@ An example of this is the following:
           "specjbb.mapreducer.pool.size" : 27
         }
     }
+
+
+### Args
+
+**Run-specific** values that are specified by the user. In a Template, this is an **ordered list** to provide a common order for inputting values inside a dialogue.
+
+### Properties
+
+A property is a single line in the `.props` file that will be passed to SPECjbb.
+
+### Translations
+
+A translation maps an Arg to a Property.
+
+### Annotations
+
+A description maps an Arg to a human-readable description of what the argument actually means.
+
+### Types
+
+A type is the data type that an Arg must be. This is for validation.
+
+## RunList
+
+An **ordered list** of Runs.
+
+For example:
+
+    [
+        {
+            "template_type" : "HBIR",
+            "args" : {
+                "arg1" : 5,
+                "arg2" : "foobar",
+                "arg3" : false
+            }
+        },
+
+        {
+            "template_type" : "HBIR_RT",
+            "args" : {
+                "arg1" : "muffin"
+                "arg2" : 42,
+                "arg3" : "spam",
+                "arg4" : true
+            }
+        }
+    ]
+
+## TemplateData
+
+A key-value pair that maps **template types** to Templates.
+
+For example:
+
+    {
+        "HBIR" : {
+            "args" : [],
+            "default_props" : {},
+            "types" : {},
+            "translations" : {}
+        },
+
+        "HBIR_RT" : {
+            "args" : [],
+            "default_props" : {},
+            "types" : {},
+            "translations" : {}
+        }
+    }
+
+## TateConfig
+
+A JSON file that contains an object with two values: a TemplateData object and a RunList object.
+
+For example:
+
+    {
+        "TemplateData" : {
+            "HBIR" : {
+                "args" : [],
+                "default_props" : {},
+                "types" : {},
+                "translations" : {}
+            },
+
+            "HBIR_RT" : {
+                "args" : [],
+                "default_props" : {},
+                "types" : {},
+                "translations" : {}
+            }
+        },
+
+        "RunList" : [
+            {
+                "template_type" : "HBIR",
+                "args" : {
+                    "arg1" : 5,
+                    "arg2" : "foobar",
+                    "arg3" : false
+                }
+            },
+
+            {
+                "template_type" : "HBIR_RT",
+                "args" : {
+                    "arg1" : "muffin"
+                    "arg2" : 42,
+                    "arg3" : "spam",
+                    "arg4" : true
+                }
+            }
+        ]
+    }
+            
