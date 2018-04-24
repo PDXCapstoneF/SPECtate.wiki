@@ -232,7 +232,7 @@ This is more complicated. Let's list the interactions.
 
 * Main program goes to the `TemplateData` attribute of the TateConfig file and selects that specific Template.
 
-### For each value on `translations`...
+### For each value in `translations`...
 
 * Get the corresponding value for `arg` from the Run.
 
