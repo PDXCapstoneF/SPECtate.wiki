@@ -207,4 +207,45 @@ For example:
             }
         ]
     }
-            
+
+# Dialogue Treatment
+
+* This means that Dialogue programs only have to open one file.
+
+* Most code can remain unchanged; the only difference is that instead of writing to two separate JSON files, the RunList and Template Data objects are saved as values of an overarching TateConfig file.
+
+# Main Program Treatment
+
+This is more complicated. Let's list the interactions.
+
+* Dialogue creates or edits a TateConfig file and saves it.
+
+* Main program opens the TateConfig file.
+
+* Main program parses the RunList and selects a Run.
+
+---
+
+## For each run...
+
+* Main program grabs the `template_type` attribute of the Run.
+
+* Main program goes to the `TemplateData` attribute of the TateConfig file and selects that specific Template.
+
+### For each value on `translations`...
+
+* Get the corresponding value for `arg` from the Run.
+
+* Write it to the `.props` file.
+
+### For each value in `props_default`...
+
+* Write it. No extra stuff needs to happen here.
+
+---
+
+Now that we've written the `.props` file, we can do the JVM invocation.
+
+* Construct the JVM invocation(s). using the Run's `args` and `template_type`.
+
+* Call the JVM.
